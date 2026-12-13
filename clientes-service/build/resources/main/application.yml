@@ -1,0 +1,19 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: clientes-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/clientes_db
+    username: postgres
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+#  rabbitmq:
+#    host: ${RABBIT_HOST:localhost}
+#    port: ${RABBIT_PORT:5672}
+#    username: ${RABBIT_USER:banco}
+#    password: ${RABBIT_PASSWORD:banco}

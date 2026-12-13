@@ -1,10 +1,13 @@
 package com.devsu.banco.clientes.application.port.in;
 
+import com.devsu.banco.clientes.application.command.CrearClienteCommand;
 import com.devsu.banco.clientes.domain.model.Cliente;
 
 import java.util.List;
 
 public interface ClienteUseCase {
+
+    Cliente crear(CrearClienteCommand comando);
 
     List<Cliente> listar();
 

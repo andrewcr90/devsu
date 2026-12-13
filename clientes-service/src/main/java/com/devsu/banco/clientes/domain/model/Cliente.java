@@ -6,7 +6,6 @@ import lombok.Builder;
 
 import java.util.UUID;
 
-@Builder
 public class Cliente extends Persona {
 
     private String contrasenaHash;
