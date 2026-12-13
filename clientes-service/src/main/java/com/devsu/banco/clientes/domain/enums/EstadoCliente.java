@@ -1,4 +1,4 @@
-package com.devsu.banco.clientes.entity.enums;
+package com.devsu.banco.clientes.domain.enums;
 
 public enum EstadoCliente {
     ACTIVO,
