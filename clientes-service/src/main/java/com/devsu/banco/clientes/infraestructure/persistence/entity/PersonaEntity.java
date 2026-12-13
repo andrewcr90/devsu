@@ -1,4 +1,4 @@
-package com.devsu.banco.clientes.infraestructure.persistence;
+package com.devsu.banco.clientes.infraestructure.persistence.entity;
 
 import com.devsu.banco.clientes.domain.enums.Genero;
 import jakarta.persistence.*;

@@ -2,9 +2,11 @@ package com.devsu.banco.clientes.domain.model;
 
 import com.devsu.banco.clientes.domain.enums.Genero;
 import com.devsu.banco.clientes.domain.validation.Validaciones;
+import lombok.Builder;
 
 import java.util.UUID;
 
+@Builder
 public class Cliente extends Persona {
 
     private String contrasenaHash;

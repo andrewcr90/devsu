@@ -1,6 +1,5 @@
-package com.devsu.banco.clientes.infraestructure.persistence;
+package com.devsu.banco.clientes.infraestructure.persistence.entity;
 
-import com.devsu.banco.clientes.domain.enums.EstadoCliente;
 import jakarta.persistence.*;
 import lombok.*;
 
