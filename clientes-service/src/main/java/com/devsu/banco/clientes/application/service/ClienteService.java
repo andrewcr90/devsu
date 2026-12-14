@@ -1,10 +1,12 @@
 package com.devsu.banco.clientes.application.service;
 
 import com.devsu.banco.clientes.application.command.CrearClienteCommand;
+import com.devsu.banco.clientes.application.command.ReemplazarClienteCommand;
 import com.devsu.banco.clientes.application.port.in.ClienteUseCase;
 import com.devsu.banco.clientes.application.port.out.ClienteRepositoryPort;
 import com.devsu.banco.clientes.application.port.out.PasswordHasherPort;
 import com.devsu.banco.clientes.domain.exception.ClienteDuplicadoException;
+import com.devsu.banco.clientes.domain.exception.ClienteNoEncontradoException;
 import com.devsu.banco.clientes.domain.model.Cliente;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,6 +57,18 @@ public class ClienteService implements ClienteUseCase {
     @Override
     public void eliminar(String identificacion) {
 
+    }
+
+    @Override
+    public Cliente reemplazar(String identificacion, ReemplazarClienteCommand c) {
+        Cliente cliente = obtenerClientePorId(identificacion);
+        cliente.reemplazarDatos(c.nombre(), c.genero(), c.edad(), c.direccion(), c.telefono(), c.estado());
+        return  clienteRepositorio.guardar(cliente);
+    }
+
+    private Cliente obtenerClientePorId(String identificacion) {
+        return clienteRepositorio.buscarPorIdentificacion(identificacion)
+                .orElseThrow(() -> new ClienteNoEncontradoException(identificacion));
     }
 }
 

@@ -1,10 +1,12 @@
 package com.devsu.banco.clientes.infraestructure.web;
 
 import com.devsu.banco.clientes.application.command.CrearClienteCommand;
+import com.devsu.banco.clientes.application.command.ReemplazarClienteCommand;
 import com.devsu.banco.clientes.application.port.in.ClienteUseCase;
 import com.devsu.banco.clientes.domain.model.Cliente;
 import com.devsu.banco.clientes.infraestructure.web.dto.ClienteResponse;
 import com.devsu.banco.clientes.infraestructure.web.dto.CrearClienteRequest;
+import com.devsu.banco.clientes.infraestructure.web.dto.ReemplazarClienteRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,6 +37,19 @@ public class ClienteController {
     @GetMapping
     public List<ClienteResponse> listar() {
         return useCase.listar().stream().map(ClienteResponse::crearCliente).toList();
+    }
+
+    @GetMapping("/{identificacion}")
+    public ClienteResponse obtener(@PathVariable String identificacion) {
+        return ClienteResponse.crearCliente(useCase.buscarPorIdentificacion(identificacion));
+    }
+
+    @PutMapping("/{identificacion}")
+    public ClienteResponse actualizar(@PathVariable String identificacion,
+                                      @Valid @RequestBody ReemplazarClienteRequest request) {
+        return ClienteResponse.crearCliente(useCase.reemplazar(identificacion, new ReemplazarClienteCommand(
+                request.nombre(), request.genero(), request.edad(), request.direccion(),
+                request.telefono(), request.estado())));
     }
 
 }
