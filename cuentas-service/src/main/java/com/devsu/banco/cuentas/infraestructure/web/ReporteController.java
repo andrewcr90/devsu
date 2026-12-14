@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 @RestController
 @RequestMapping("/api/reportes")
 public class ReporteController {
@@ -19,9 +22,16 @@ public class ReporteController {
     @GetMapping
     public EstadoCuentaReporte estadoDeCuenta(@RequestParam("fecha") String fecha,
                                               @RequestParam("cliente") String cliente) {
-
-
-        return null;
+        String[] rango = fecha.split(",");
+        if (rango.length != 2) {
+            throw new IllegalArgumentException("El parámetro 'fecha' debe tener el formato yyyy-MM-dd,yyyy-MM-dd");
+        }
+        try {
+            return useCase.generarEstadoCuenta(cliente.trim(), LocalDate.parse(rango[0].trim()),
+                    LocalDate.parse(rango[1].trim()));
+        } catch (DateTimeParseException ex) {
+            throw new IllegalArgumentException("Fecha inválida: use el formato yyyy-MM-dd");
+        }
     }
 
 }
