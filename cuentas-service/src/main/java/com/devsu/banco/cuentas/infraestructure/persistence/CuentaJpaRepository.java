@@ -15,4 +15,12 @@ import java.util.UUID;
 public interface CuentaJpaRepository extends JpaRepository<CuentaEntity, UUID> {
 
     boolean existsByNumeroCuenta(String numeroCuenta);
+
+    Optional<CuentaEntity> findByNumeroCuenta(String numeroCuenta);
+
+    List<CuentaEntity> findByClienteIdOrderByNumeroCuenta(UUID clienteId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select c from CuentaEntity c where c.numeroCuenta = :numeroCuenta")
+    Optional<CuentaEntity> buscarConBloqueo(@Param("numeroCuenta") String numeroCuenta);
 }

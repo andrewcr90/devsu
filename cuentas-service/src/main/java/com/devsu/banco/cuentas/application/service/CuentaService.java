@@ -8,11 +8,12 @@ import com.devsu.banco.cuentas.application.port.out.CuentaRepositoryPort;
 import com.devsu.banco.cuentas.domain.exception.ClienteInactivoException;
 import com.devsu.banco.cuentas.domain.exception.ClienteNoEncontradoException;
 import com.devsu.banco.cuentas.domain.exception.CuentaDuplicadaException;
+import com.devsu.banco.cuentas.domain.exception.CuentaNoEncontradaException;
 import com.devsu.banco.cuentas.domain.model.ClienteRef;
 import com.devsu.banco.cuentas.domain.model.Cuenta;
 import com.devsu.banco.cuentas.infraestructure.persistence.enums.TipoCuenta;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -43,23 +44,34 @@ public class CuentaService implements CuentaUseCase {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Cuenta> listar() {
-        return List.of();
+        return cuentas.listarTodas();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Cuenta buscarPorNumero(String numeroCuenta) {
-        return null;
+        return obtener(numeroCuenta);
     }
 
     @Override
     public Cuenta reemplazar(String numeroCuenta, TipoCuenta tipoCuenta, boolean estado) {
-        return null;
+        Cuenta cuenta = obtener(numeroCuenta);
+        cuenta.reemplazarDatos(tipoCuenta, estado);
+        return cuentas.guardar(cuenta);
     }
 
     @Override
     public Cuenta actualizarParcialmente(String numeroCuenta, TipoCuenta tipoCuenta, Boolean estado) {
-        return null;
+        Cuenta cuenta = obtener(numeroCuenta);
+        cuenta.actualizarParcialmente(tipoCuenta, estado);
+        return cuentas.guardar(cuenta);
+    }
+
+    private Cuenta obtener(String numeroCuenta) {
+        return cuentas.buscarPorNumero(numeroCuenta)
+                .orElseThrow(() -> new CuentaNoEncontradaException(numeroCuenta));
     }
 
 
