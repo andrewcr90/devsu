@@ -1,11 +1,14 @@
 package com.devsu.banco.cuentas.domain.model;
 
+import com.devsu.banco.cuentas.infraestructure.persistence.entity.TipoMovimiento;
 import com.devsu.banco.cuentas.infraestructure.persistence.enums.TipoCuenta;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
-
+import com.devsu.banco.cuentas.domain.exception.CuentaInactivaException;
+import com.devsu.banco.cuentas.domain.exception.SaldoNoDisponibleException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 
@@ -80,5 +83,30 @@ public class Cuenta {
     public BigDecimal getSaldoDisponible() { return saldoDisponible; }
     public boolean isEstado() { return estado; }
     public UUID getClienteId() { return clienteId; }
+
+    /**
+     * Registra un movimiento y actualiza el saldo disponible.
+     *
+     * @param valor positivo = depósito, negativo = retiro
+     * @throws CuentaInactivaException    si la cuenta está inactiva
+     * @throws SaldoNoDisponibleException si un retiro supera el saldo disponible
+     */
+    public Movimiento registrarMovimiento(BigDecimal valor, String descripcion, LocalDateTime fecha) {
+        if (!estado) {
+            throw new CuentaInactivaException(numeroCuenta);
+        }
+        if (valor == null || valor.signum() == 0) {
+            throw new IllegalArgumentException("El valor del movimiento debe ser distinto de cero");
+        }
+        BigDecimal valorNormalizado = valor.setScale(2, RoundingMode.HALF_UP);
+        BigDecimal nuevoSaldo = saldoDisponible.add(valorNormalizado);
+        if (nuevoSaldo.signum() < 0) {
+            throw new SaldoNoDisponibleException();
+        }
+        this.saldoDisponible = nuevoSaldo;
+        TipoMovimiento tipo = valorNormalizado.signum() > 0 ? TipoMovimiento.DEPOSITO : TipoMovimiento.RETIRO;
+        return Movimiento.crear(id, fecha, tipo, valorNormalizado, nuevoSaldo, descripcion);
+    }
+
 }
 
