@@ -10,4 +10,3 @@ Infraestructura: PostgreSQL 16, RabbitMQ 3.13.
 ## Infraestructura local
     docker compose up -d
 
-> El README se completa al final con las instrucciones de despliegue completas.
