@@ -26,7 +26,9 @@ public class CuentaController {
 
     @PostMapping
     public ResponseEntity<CuentaResponse> crear(@Valid @RequestBody CrearCuentaRequest request) {
-        Cuenta cuenta = new Cuenta();
-        return (ResponseEntity<CuentaResponse>) ResponseEntity.created(URI.create("/api/cuentas/" + cuenta.getNumeroCuenta()));
+        Cuenta cuenta = useCase.crear(new CrearCuentaCommand(request.numeroCuenta(), request.tipoCuenta(),
+                request.saldoInicial(), request.estado() == null || request.estado(), request.clienteId()));
+        return ResponseEntity.created(URI.create("/api/cuentas/" + cuenta.getNumeroCuenta()))
+                .body(CuentaResponse.desde(cuenta));
     }
 }
