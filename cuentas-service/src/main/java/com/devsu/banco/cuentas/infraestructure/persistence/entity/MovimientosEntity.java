@@ -1,4 +1,4 @@
-package com.devsu.banco.cuentas.entity;
+package com.devsu.banco.cuentas.infraestructure.persistence.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +19,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Movimientos {
+public class MovimientosEntity {
 
     @Id
     @Column(name = "id", nullable = false, updatable = false)

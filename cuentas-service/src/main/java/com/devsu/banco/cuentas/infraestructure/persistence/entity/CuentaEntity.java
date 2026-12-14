@@ -1,5 +1,5 @@
-package com.devsu.banco.cuentas.entity;
-import com.devsu.banco.cuentas.entity.enums.TipoCuenta;
+package com.devsu.banco.cuentas.infraestructure.persistence.entity;
+import com.devsu.banco.cuentas.infraestructure.persistence.enums.TipoCuenta;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,7 +11,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Cuenta {
+public class CuentaEntity {
 
     @Id
     @Column(name = "id", nullable = false, updatable = false)
