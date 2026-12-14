@@ -1,5 +1,6 @@
 package com.devsu.banco.clientes.application.port.in;
 
+import com.devsu.banco.clientes.application.command.ActualizarClienteCommand;
 import com.devsu.banco.clientes.application.command.CrearClienteCommand;
 import com.devsu.banco.clientes.application.command.ReemplazarClienteCommand;
 import com.devsu.banco.clientes.domain.model.Cliente;
@@ -20,6 +21,6 @@ public interface ClienteUseCase {
 
     Cliente reemplazar(String identificacion, ReemplazarClienteCommand comando);
 
-//    Cliente actualizarParcialmente(String identificacion, ActualizarClienteParcialCommand comando);
+    Cliente actualizarParcialmente(String identificacion, ActualizarClienteCommand comando);
 
 }

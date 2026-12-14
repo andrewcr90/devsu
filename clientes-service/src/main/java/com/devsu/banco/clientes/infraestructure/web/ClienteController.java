@@ -1,13 +1,13 @@
 package com.devsu.banco.clientes.infraestructure.web;
 
+import com.devsu.banco.clientes.application.command.ActualizarClienteCommand;
 import com.devsu.banco.clientes.application.command.CrearClienteCommand;
 import com.devsu.banco.clientes.application.command.ReemplazarClienteCommand;
 import com.devsu.banco.clientes.application.port.in.ClienteUseCase;
 import com.devsu.banco.clientes.domain.model.Cliente;
-import com.devsu.banco.clientes.infraestructure.web.dto.ClienteResponse;
-import com.devsu.banco.clientes.infraestructure.web.dto.CrearClienteRequest;
-import com.devsu.banco.clientes.infraestructure.web.dto.ReemplazarClienteRequest;
+import com.devsu.banco.clientes.infraestructure.web.dto.*;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,7 +40,7 @@ public class ClienteController {
     }
 
     @GetMapping("/{identificacion}")
-    public ClienteResponse obtener(@PathVariable String identificacion) {
+    public ClienteResponse obtenerPorId(@PathVariable String identificacion) {
         return ClienteResponse.crearCliente(useCase.buscarPorIdentificacion(identificacion));
     }
 
@@ -50,6 +50,27 @@ public class ClienteController {
         return ClienteResponse.crearCliente(useCase.reemplazar(identificacion, new ReemplazarClienteCommand(
                 request.nombre(), request.genero(), request.edad(), request.direccion(),
                 request.telefono(), request.estado())));
+    }
+
+    @PatchMapping("/{identificacion}")
+    public ClienteResponse actualizarParcialmente(@PathVariable String identificacion,
+                                                  @Valid @RequestBody ActualizarClienteRequest request) {
+        return ClienteResponse.crearCliente(useCase.actualizarParcialmente(identificacion,
+                new ActualizarClienteCommand(request.nombre(), request.genero(), request.edad(),
+                        request.direccion(), request.telefono(), request.estado())));
+    }
+
+    @PatchMapping("/{identificacion}/contrasena")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cambiarContrasena(@PathVariable String identificacion,
+                                  @Valid @RequestBody CambiarContrasenaRequest request) {
+        useCase.cambiarContrasena(identificacion, request.contrasenaActual(), request.contrasenaNueva());
+    }
+
+    @DeleteMapping("/{identificacion}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable String identificacion) {
+        useCase.eliminar(identificacion);
     }
 
 }

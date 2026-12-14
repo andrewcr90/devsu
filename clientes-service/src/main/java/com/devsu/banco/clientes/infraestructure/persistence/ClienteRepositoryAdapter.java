@@ -22,17 +22,18 @@ public class ClienteRepositoryAdapter implements ClienteRepositoryPort {
 
     @Override
     public Optional<Cliente> buscarPorIdentificacion(String identificacion) {
-        return Optional.empty();
+        return jpa.findByIdentificacion(identificacion).map(mapper::toDomain);
     }
 
     @Override
     public boolean existePorIdentificacion(String identificacion) {
-        return false;
+
+        return jpa.existsByIdentificacion(identificacion);
     }
 
     @Override
     public List<Cliente> listarTodos() {
-        return List.of();
+        return jpa.findAll().stream().map(mapper::toDomain).toList();
     }
 }
 
