@@ -1,8 +1,6 @@
 package com.devsu.banco.cuentas.domain.model;
 
 
-import com.devsu.banco.cuentas.infraestructure.persistence.entity.TipoMovimiento;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;

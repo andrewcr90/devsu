@@ -1,5 +1,6 @@
 package com.devsu.banco.cuentas.infraestructure.persistence.entity;
 
+import com.devsu.banco.cuentas.domain.model.TipoMovimiento;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

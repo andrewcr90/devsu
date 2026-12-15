@@ -1,7 +1,7 @@
 package com.devsu.banco.cuentas.infraestructure.web.dto;
 
 import com.devsu.banco.cuentas.application.result.MovimientoDetalle;
-import com.devsu.banco.cuentas.infraestructure.persistence.entity.TipoMovimiento;
+import com.devsu.banco.cuentas.domain.model.TipoMovimiento;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

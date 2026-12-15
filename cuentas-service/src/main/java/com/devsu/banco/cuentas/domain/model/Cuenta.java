@@ -1,6 +1,5 @@
 package com.devsu.banco.cuentas.domain.model;
 
-import com.devsu.banco.cuentas.infraestructure.persistence.entity.TipoMovimiento;
 import com.devsu.banco.cuentas.infraestructure.persistence.enums.TipoCuenta;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
