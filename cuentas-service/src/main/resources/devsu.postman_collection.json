@@ -1,0 +1,478 @@
+{
+  "info": {
+    "_postman_id": "636b76b1-2781-437b-b24e-47838b322247",
+    "name": "devsu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11861238"
+  },
+  "item": [
+    {
+      "name": "Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"identificacion\": \"12321123\",\r\n    \"nombre\": \"prueba\",\r\n    \"genero\": \"MASCULINO\",\r\n    \"edad\": 36,\r\n    \"direccion\": \"callefalsa123\",\r\n    \"telefono\": \"3128363636\",\r\n    \"contrasena\": \"Contrasena1234\",\r\n    \"estado\": true\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X POST http://localhost:8081/api/clientes \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"identificacion\": \"1700000010\",\r\n    \"nombre\": \"Ana Torres\",\r\n    \"genero\": \"FEMENINO\",\r\n    \"edad\": 30,\r\n    \"direccion\": \"Av. Principal 123\",\r\n    \"telefono\": \"0987654321\",\r\n    \"contrasena\": \"Clave#1234\",\r\n    \"estado\": true\r\n  }'"
+      },
+      "response": []
+    },
+    {
+      "name": "ListarClientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes"
+          ]
+        },
+        "description": "Generated from cURL: curl -i http://localhost:8081/api/clientes"
+      },
+      "response": []
+    },
+    {
+      "name": "BuscarPorId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/1700000001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "1700000001"
+          ]
+        },
+        "description": "Generated from cURL: curl -i http://localhost:8081/api/clientes/1700000010"
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Ana Torres Ruiz\",\"genero\":\"FEMENINO\",\"edad\":31,\"direccion\":\"Calle 2 y Av. 10\",\"telefono\":\"0911111111\",\"estado\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/1700000001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "1700000001"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X PUT http://localhost:8081/api/clientes/1700000010 \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"nombre\":\"Ana Torres Ruiz\",\"genero\":\"FEMENINO\",\"edad\":31,\"direccion\":\"Calle 2 y Av. 10\",\"telefono\":\"0911111111\",\"estado\":true}'"
+      },
+      "response": []
+    },
+    {
+      "name": "ActualizacionParcial",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"contrasena\":\"0922222222\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/1700000001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "1700000001"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X PATCH http://localhost:8081/api/clientes/1700000010 \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"telefono\":\"0922222222\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "ActualizarContraseña",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"contrasenaActual\":\"Contrasena1234\",\"contrasenaNueva\":\"NuevaClave#9\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/12321123/contrasena",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "12321123",
+            "contrasena"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X PATCH http://localhost:8081/api/clientes/1700000010/contrasena \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"contrasenaActual\":\"Clave#1234\",\"contrasenaNueva\":\"NuevaClave#9\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/12321123",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "12321123"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X DELETE http://localhost:8081/api/clientes/1700000010"
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "CrearCuenta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"700001\",\"tipoCuenta\":\"CORRIENTE\",\"saldoInicial\":100,\"estado\":true,\"clienteId\":\"PEGA-AQUI-EL-CLIENTE-ID\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X POST http://localhost:8082/api/cuentas \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"numeroCuenta\":\"700001\",\"tipoCuenta\":\"CORRIENTE\",\"saldoInicial\":100,\"estado\":true,\"clienteId\":\"PEGA-AQUI-EL-CLIENTE-ID\"}'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "listarCuentas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas"
+          ]
+        },
+        "description": "Generated from cURL: curl -i http://localhost:8082/api/cuentas"
+      },
+      "response": []
+    },
+    {
+      "name": "BuscarPorCuenta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas/700001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas",
+            "700001"
+          ]
+        },
+        "description": "Generated from cURL: curl -i http://localhost:8082/api/cuentas/700001"
+      },
+      "response": []
+    },
+    {
+      "name": "ActualizarCuenta",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tipoCuenta\":\"AHORROS\",\"estado\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas/700001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas",
+            "700001"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X PUT http://localhost:8082/api/cuentas/700001 \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"tipoCuenta\":\"AHORROS\",\"estado\":true}'"
+      },
+      "response": []
+    },
+    {
+      "name": "ActualizacionParcialCuenta",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"estado\":false}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas/700001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas",
+            "700001"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X PATCH http://localhost:8082/api/cuentas/700001 \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"estado\":false}'\t"
+      },
+      "response": []
+    },
+    {
+      "name": "deposito",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"700001\",\"valor\":500,\"descripcion\":\"Deposito de 500\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X POST http://localhost:8082/api/movimientos \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"numeroCuenta\":\"700001\",\"valor\":500,\"descripcion\":\"Deposito de 500\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Retiro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"700001\",\"valor\":-200,\"descripcion\":\"Retiro de 200\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -X POST http://localhost:8082/api/movimientos \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"numeroCuenta\":\"700001\",\"valor\":-200,\"descripcion\":\"Retiro de 200\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "ReporteMovimientos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/reportes?fecha=2022-02-08,2022-02-10&cliente=1700000002",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "reportes"
+          ],
+          "query": [
+            {
+              "key": "fecha",
+              "value": "2022-02-08,2022-02-10"
+            },
+            {
+              "key": "cliente",
+              "value": "1700000002"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl -i \"http://localhost:8082/api/reportes?fecha=2022-02-08,2022-02-10&cliente=1700000002\""
+      },
+      "response": []
+    }
+  ]
+}
